@@ -1,0 +1,71 @@
+extension IETF.RFC.`791`.IPv4.Address {
+
+    public enum Class: Sendable, Hashable {
+
+        case a
+
+        case b
+
+        case c
+
+        case d
+
+        case e
+    }
+}
+
+extension IETF.RFC.`791`.IPv4.Address {
+
+    public var `class`: Class {
+        let firstOctet = UInt8((rawValue >> 24) & 0xFF)
+
+        return if firstOctet & 0b1000_0000 == 0 {
+
+            .a
+        } else if firstOctet & 0b1100_0000 == 0b1000_0000 {
+
+            .b
+        } else if firstOctet & 0b1110_0000 == 0b1100_0000 {
+
+            .c
+        } else if firstOctet & 0b1111_0000 == 0b1110_0000 {
+
+            .d
+        } else {
+
+            .e
+        }
+    }
+}
+
+extension IETF.RFC.`791`.IPv4.Address {
+
+    public var `is`: Is {
+        Is(self)
+    }
+}
+
+extension IETF.RFC.`791`.IPv4.Address.Is {
+
+    @inlinable
+    public var multicast: Bool {
+        address.class == .d
+    }
+
+    @inlinable
+    public var reserved: Bool {
+        address.class == .e
+    }
+}
+
+extension IETF.RFC.`791`.IPv4.Address.Class: CustomStringConvertible {
+    public var description: String {
+        switch self {
+        case .a: return "Class A"
+        case .b: return "Class B"
+        case .c: return "Class C"
+        case .d: return "Class D (Multicast)"
+        case .e: return "Class E (Reserved)"
+        }
+    }
+}
