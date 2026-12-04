@@ -11,6 +11,7 @@ extension IETF.RFC.`791`.IPv4.Address.Class: Encodable, Decodable {
         case "C": self = .c
         case "D": self = .d
         case "E": self = .e
+
         default:
             throw DecodingError.dataCorruptedError(
                 in: container,
