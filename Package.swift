@@ -12,16 +12,16 @@ let package = Package(
     ],
     products: [
         .library(
-            name: "RFC 791",
-            targets: ["RFC 791"]
+            name: "IETF RFC 791",
+            targets: ["IETF RFC 791"]
         ),
         .library(
-            name: "RFC 791 Standard Library Integration",
-            targets: ["RFC 791 Standard Library Integration"]
+            name: "IETF RFC 791 Standard Library Integration",
+            targets: ["IETF RFC 791 Standard Library Integration"]
         ),
         .library(
-            name: "RFC 791 Foundation Integration",
-            targets: ["RFC 791 Foundation Integration"]
+            name: "IETF RFC 791 Foundation Integration",
+            targets: ["IETF RFC 791 Foundation Integration"]
         ),
     ],
     traits: [
@@ -50,6 +50,7 @@ let package = Package(
                 .trait(name: "Parser", condition: .when(traits: ["Coder"])),
             ]
         ),
+        .package(url: "https://github.com/rule-codes/cardinal", branch: "main"),
         .package(url: "https://github.com/rule-codes/coder", branch: "main"),
         .package(url: "https://github.com/rule-codes/cursor", branch: "main"),
         .package(
@@ -69,12 +70,13 @@ let package = Package(
     ],
     targets: [
         .target(
-            name: "RFC 791",
+            name: "IETF RFC 791",
             dependencies: [
                 .product(name: "IETF RFC", package: "ietf-rfc"),
                 .product(name: "ASCII", package: "ascii"),
                 .product(name: "Byte", package: "byte"),
                 .product(name: "Binary Parseable", package: "binary"),
+                .product(name: "Cardinal", package: "cardinal"),
                 .product(name: "Coder", package: "coder"),
                 .product(name: "Cursor", package: "cursor"),
                 .product(name: "Parser", package: "parser"),
@@ -83,22 +85,22 @@ let package = Package(
             ]
         ),
         .target(
-            name: "RFC 791 Standard Library Integration",
+            name: "IETF RFC 791 Standard Library Integration",
             dependencies: [
-                .target(name: "RFC 791"),
+                .target(name: "IETF RFC 791"),
                 .product(name: "Byte", package: "byte"),
             ]
         ),
         .target(
-            name: "RFC 791 Foundation Integration",
+            name: "IETF RFC 791 Foundation Integration",
             dependencies: [
-                .target(name: "RFC 791")
+                .target(name: "IETF RFC 791")
             ]
         ),
         .testTarget(
-            name: "RFC 791 Tests",
+            name: "IETF RFC 791 Tests",
             dependencies: [
-                .target(name: "RFC 791"),
+                .target(name: "IETF RFC 791"),
                 .product(name: "Byte", package: "byte"),
                 .product(name: "ASCII", package: "ascii"),
                 .product(name: "Binary Parseable", package: "binary"),
@@ -110,18 +112,18 @@ let package = Package(
             ]
         ),
         .testTarget(
-            name: "RFC 791 Standard Library Integration Tests",
+            name: "IETF RFC 791 Standard Library Integration Tests",
             dependencies: [
-                .target(name: "RFC 791"),
-                .target(name: "RFC 791 Standard Library Integration"),
+                .target(name: "IETF RFC 791"),
+                .target(name: "IETF RFC 791 Standard Library Integration"),
                 .product(name: "Byte", package: "byte"),
             ]
         ),
         .testTarget(
-            name: "RFC 791 Foundation Integration Tests",
+            name: "IETF RFC 791 Foundation Integration Tests",
             dependencies: [
-                .target(name: "RFC 791"),
-                .target(name: "RFC 791 Foundation Integration"),
+                .target(name: "IETF RFC 791"),
+                .target(name: "IETF RFC 791 Foundation Integration"),
             ]
         ),
     ],

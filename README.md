@@ -1,6 +1,6 @@
 # ietf-rfc-791
 
-Use this package when you need IPv4 addresses or the individual fields of an IPv4 header as checked values, or the header checksum. Start from `IETF.RFC.`791`.IPv4.Address` for addresses and `IETF.RFC.`791`.HeaderChecksum` for checksums. Each header field, such as `IETF.RFC.`791`.TTL` or `IETF.RFC.`791`.Flags`, is its own type, and the package has no type for a whole header. If you want IPv4 as one namespace, use swift-ipv4-standard. If you work with both IPv4 and IPv6 addresses, use swift-ip-address. For `Encodable` and `Decodable`, add the `RFC 791 Foundation Integration` product. To build an address from four `UInt8` values, add the `RFC 791 Standard Library Integration` product.
+Use this package when you need IPv4 addresses or the individual fields of an IPv4 header as checked values, or the header checksum. Start from `IETF.RFC.`791`.IPv4.Address` for addresses and `IETF.RFC.`791`.HeaderChecksum` for checksums. Each header field, such as `IETF.RFC.`791`.TTL` or `IETF.RFC.`791`.Flags`, is its own type, and the package has no type for a whole header. If you want IPv4 as one namespace, use swift-ipv4-standard. If you work with both IPv4 and IPv6 addresses, use swift-ip-address. For `Encodable` and `Decodable`, add the `IETF RFC 791 Foundation Integration` product. To build an address from four `UInt8` values, add the `IETF RFC 791 Standard Library Integration` product.
 
 ## Laws
 
@@ -12,5 +12,5 @@ Use this package when you need IPv4 addresses or the individual fields of an IPv
 - Multi-byte fields are big-endian. An address's coder reads its four octets as they are on the wire.
 - Reading refuses a header length under five words, a flags byte with the reserved bit set, a type of service byte with either of its two low bits set, and a total length under 20 bytes.
 - `IETF.RFC.`791`.TTL.decremented` is nil only at zero. Decrementing a TTL of 1 gives an expired TTL.
-- A fragment offset counts 8-byte units. `IETF.RFC.`791`.FragmentOffset.fromByteOffset(_:)` returns nil for a byte offset that is negative, not a multiple of 8, or over 65528.
-- With `RFC 791 Foundation Integration`, an address encodes as its dotted text and a class as its letter. Every other field encodes as its raw number, and decoding a number the field's range refuses throws a `DecodingError`.
+- A fragment offset counts 8-byte units. `IETF.RFC.`791`.FragmentOffset.fromByteOffset(_:)` takes the byte offset as a `Cardinal` and returns nil for one that is not a multiple of 8 or is over 65528.
+- With `IETF RFC 791 Foundation Integration`, an address encodes as its dotted text and a class as its letter. Every other field encodes as its raw number, and decoding a number the field's range refuses throws a `DecodingError`.
