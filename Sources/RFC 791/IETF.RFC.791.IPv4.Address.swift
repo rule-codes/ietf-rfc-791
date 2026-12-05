@@ -94,7 +94,7 @@ extension IETF.RFC.`791`.IPv4.Address {
                 if digitCount == 1, currentOctet == 0 {
                     throw .leadingZero(String(decoding: bytes, as: UTF8.self), position: position)
                 }
-                guard let digit = code.digitValue else {
+                guard let digit = ASCII.Decimal.value(code) else {
                     preconditionFailure("A digit code always has a digit value")
                 }
                 currentOctet = currentOctet * 10 + Int(digit)

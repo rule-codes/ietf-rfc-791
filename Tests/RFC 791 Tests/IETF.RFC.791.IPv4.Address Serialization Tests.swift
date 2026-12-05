@@ -1,7 +1,7 @@
 #if Coder
     import ASCII
     import Binary
-    import Binary_Parseable
+    import Binary_Parser
     import Byte
     import RFC_791
     import Testing
