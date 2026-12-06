@@ -5,7 +5,7 @@ extension IETF.RFC.`791`.TTL.Test.Unit {
 
     @Test
     func `accepts every 8-bit value`() {
-        (UInt8(0)...255).forEach { value in
+        for value in (UInt8(0)...255) {
             #expect(IETF.RFC.`791`.TTL(rawValue: value).rawValue == value)
         }
     }

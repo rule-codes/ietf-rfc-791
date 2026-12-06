@@ -5,7 +5,7 @@ extension IETF.RFC.`791`.Precedence.Test.Unit {
 
     @Test
     func `accepts 0 through 7`() {
-        (UInt8(0)...7).forEach { value in
+        for value in (UInt8(0)...7) {
             #expect(IETF.RFC.`791`.Precedence(rawValue: value)?.rawValue == value)
         }
     }

@@ -13,7 +13,7 @@ extension IETF.RFC.`791`.TotalLength.Test.Unit {
 
     @Test
     func `rejects lengths shorter than a minimal header`() {
-        (UInt16(0)..<20).forEach { value in
+        for value in (UInt16(0)..<20) {
             #expect(IETF.RFC.`791`.TotalLength(rawValue: value) == nil)
         }
     }

@@ -7,7 +7,7 @@ extension `Protocol Tests`.Unit {
 
     @Test
     func `accepts every 8-bit protocol number`() {
-        (UInt8(0)...255).forEach { value in
+        for value in (UInt8(0)...255) {
             #expect(IPProtocol(rawValue: value).rawValue == value)
         }
     }

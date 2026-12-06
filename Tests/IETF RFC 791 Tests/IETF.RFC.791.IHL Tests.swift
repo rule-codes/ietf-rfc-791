@@ -5,21 +5,21 @@ extension IETF.RFC.`791`.IHL.Test.Unit {
 
     @Test
     func `accepts 5 through 15 words`() {
-        (UInt8(5)...15).forEach { value in
+        for value in (UInt8(5)...15) {
             #expect(IETF.RFC.`791`.IHL(rawValue: value)?.rawValue == value)
         }
     }
 
     @Test
     func `rejects fewer than 5 words`() {
-        (UInt8(0)..<5).forEach { value in
+        for value in (UInt8(0)..<5) {
             #expect(IETF.RFC.`791`.IHL(rawValue: value) == nil)
         }
     }
 
     @Test
     func `rejects more than 15 words`() {
-        (UInt8(16)...255).forEach { value in
+        for value in (UInt8(16)...255) {
             #expect(IETF.RFC.`791`.IHL(rawValue: value) == nil)
         }
     }
