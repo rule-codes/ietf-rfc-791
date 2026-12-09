@@ -1,6 +1,6 @@
 # ietf-rfc-791
 
-Use this package when you need IPv4 addresses or the individual fields of an IPv4 header as checked values, or the header checksum. Start from `IETF.RFC.`791`.IPv4.Address` for addresses and `IETF.RFC.`791`.HeaderChecksum` for checksums. Each header field, such as `IETF.RFC.`791`.TTL` or `IETF.RFC.`791`.Flags`, is its own type, and the package has no type for a whole header. If you want IPv4 as one namespace, use swift-ipv4-standard. If you work with both IPv4 and IPv6 addresses, use swift-ip-address. For `Encodable` and `Decodable`, add the `IETF RFC 791 Foundation Integration` product. To build an address from four `UInt8` values, add the `IETF RFC 791 Standard Library Integration` product.
+Use this package when you need IPv4 addresses or the individual fields of an IPv4 header as checked values, or the header checksum. Start from `IETF.RFC.`791`.IPv4.Address` for addresses and `IETF.RFC.`791`.HeaderChecksum` for checksums. Each header field, such as `IETF.RFC.`791`.TTL` or `IETF.RFC.`791`.Flags`, is its own type, and the package has no type for a whole header. If you want IPv4 as one namespace, use swift-ipv4-standard. If you work with both IPv4 and IPv6 addresses, use ip-address. For `Encodable` and `Decodable`, add the `IETF RFC 791 Foundation Integration` product. To build an address from four `UInt8` values, add the `IETF RFC 791 Standard Library Integration` product.
 
 ## Laws
 
