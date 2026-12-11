@@ -1,6 +1,6 @@
 extension IETF.RFC.`791`.IPv4.Address {
 
-    public enum Class: Sendable, Hashable {
+    @frozen public enum Class: Sendable, Hashable {
 
         case a
 

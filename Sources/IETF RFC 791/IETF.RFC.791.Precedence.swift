@@ -1,6 +1,6 @@
 extension IETF.RFC.`791` {
 
-    public struct Precedence: RawRepresentable, Hashable, Sendable {
+    @frozen public struct Precedence: RawRepresentable, Hashable, Sendable {
 
         public let rawValue: UInt8
 
@@ -19,7 +19,6 @@ extension IETF.RFC.`791` {
 
 extension IETF.RFC.`791`.Precedence {
 
-    /// The precedence held in bits 0-2 of a type-of-service octet (RFC 791, section 3.1).
     init(typeOfService octet: UInt8) {
         self.init(__unchecked: (), rawValue: octet >> 5)
     }

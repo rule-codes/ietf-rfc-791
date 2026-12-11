@@ -3,7 +3,7 @@ public import Byte
 
 extension IETF.RFC.`791`.IPv4 {
 
-    public struct Address: Hashable, Sendable {
+    @frozen public struct Address: Hashable, Sendable {
 
         public let rawValue: UInt32
 

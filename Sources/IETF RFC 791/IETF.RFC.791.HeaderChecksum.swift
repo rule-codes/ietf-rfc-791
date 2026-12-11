@@ -2,7 +2,7 @@ public import Byte
 
 extension IETF.RFC.`791` {
 
-    public struct HeaderChecksum: RawRepresentable, Hashable, Sendable {
+    @frozen public struct HeaderChecksum: RawRepresentable, Hashable, Sendable {
 
         public let rawValue: UInt16
 

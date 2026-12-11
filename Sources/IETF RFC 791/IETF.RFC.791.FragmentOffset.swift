@@ -1,6 +1,6 @@
 extension IETF.RFC.`791` {
 
-    public struct FragmentOffset: RawRepresentable, Hashable, Sendable {
+    @frozen public struct FragmentOffset: RawRepresentable, Hashable, Sendable {
 
         public let rawValue: UInt16
 

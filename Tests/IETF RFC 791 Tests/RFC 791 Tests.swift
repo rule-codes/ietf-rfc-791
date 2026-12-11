@@ -68,8 +68,6 @@ extension IETF.RFC.`791`.TTL {
     }
 }
 
-/// `IETF.RFC.`791`.`Protocol`` cannot hold its suite: the `@Test` macro spells the path
-/// `IETF.RFC.`791`.Protocol.Test` without backticks, which does not compile.
 @Suite struct `Protocol Tests` {
     @Suite struct Unit {}
 }

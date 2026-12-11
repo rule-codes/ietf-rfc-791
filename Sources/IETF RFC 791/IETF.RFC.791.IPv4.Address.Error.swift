@@ -2,7 +2,7 @@ public import ASCII
 
 extension IETF.RFC.`791`.IPv4.Address {
 
-    public enum Error: Swift::Error, Sendable, Equatable {
+    @frozen public enum Error: Swift::Error, Sendable, Equatable {
 
         case empty
 

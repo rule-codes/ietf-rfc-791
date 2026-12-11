@@ -1,6 +1,6 @@
 extension IETF.RFC.`791` {
 
-    public struct TTL: RawRepresentable, Hashable, Sendable {
+    @frozen public struct TTL: RawRepresentable, Hashable, Sendable {
 
         public let rawValue: UInt8
 

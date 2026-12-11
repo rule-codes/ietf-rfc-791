@@ -1,3 +1,3 @@
 extension IETF.RFC.`791` {
-    public enum IPv4 {}
+    @frozen public enum IPv4 {}
 }
