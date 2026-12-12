@@ -6,6 +6,7 @@ extension IETF.RFC.`791` {
 
         public let rawValue: UInt16
 
+        @usableFromInline
         init(__unchecked: Void, rawValue: UInt16) {
             self.rawValue = rawValue
         }
@@ -18,6 +19,7 @@ extension IETF.RFC.`791` {
 
 extension IETF.RFC.`791`.HeaderChecksum {
 
+    @inlinable
     public static func compute<Bytes: Swift::Collection>(
         over header: Bytes
     ) -> IETF.RFC.`791`.HeaderChecksum where Bytes.Element == Byte {
@@ -37,6 +39,7 @@ extension IETF.RFC.`791`.HeaderChecksum {
         return IETF.RFC.`791`.HeaderChecksum(__unchecked: (), rawValue: checksum)
     }
 
+    @inlinable
     public static func verify<Bytes: Swift::Collection>(
         header: Bytes
     ) -> Bool where Bytes.Element == Byte {

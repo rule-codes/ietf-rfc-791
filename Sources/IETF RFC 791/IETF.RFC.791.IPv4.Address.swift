@@ -1,4 +1,4 @@
-import ASCII
+public import ASCII
 public import Byte
 
 extension IETF.RFC.`791`.IPv4 {
@@ -51,32 +51,30 @@ extension IETF.RFC.`791`.IPv4.Address {
 
 extension IETF.RFC.`791`.IPv4.Address {
 
+    @inlinable
     public init<Bytes: Swift::Collection>(ascii bytes: Bytes) throws(Error)
     where Bytes.Element == Byte {
         guard !bytes.isEmpty else {
             throw .empty
         }
 
-        let codes: [ASCII.Code]
         do throws(ASCII.Code.Error) {
-            var collected: [ASCII.Code] = []
-            collected.reserveCapacity(bytes.count)
             for byte in bytes {
-                collected.append(try ASCII.Code(byte))
+                _ = try ASCII.Code(byte)
             }
-            codes = collected
         } catch {
             throw .invalidFormat(String(decoding: bytes, as: UTF8.self))
         }
 
-        var octets: [UInt8] = []
-        octets.reserveCapacity(4)
+        var octets: UInt32 = 0
+        var octetCount = 0
 
         var currentOctet: Int = 0
         var digitCount = 0
         var position = 0
 
-        for code in codes {
+        for byte in bytes {
+            let code = ASCII.Code(unchecked: byte)
             if code == ASCII.Code.period {
 
                 guard digitCount > 0 else {
@@ -85,7 +83,8 @@ extension IETF.RFC.`791`.IPv4.Address {
                 guard currentOctet <= 255 else {
                     throw .octetOutOfRange(currentOctet, position: position)
                 }
-                octets.append(UInt8(currentOctet))
+                if octetCount < 4 { octets = octets << 8 | UInt32(currentOctet) }
+                octetCount += 1
                 currentOctet = 0
                 digitCount = 0
                 position += 1
@@ -118,25 +117,21 @@ extension IETF.RFC.`791`.IPv4.Address {
         guard currentOctet <= 255 else {
             throw .octetOutOfRange(currentOctet, position: position)
         }
-        octets.append(UInt8(currentOctet))
+        if octetCount < 4 { octets = octets << 8 | UInt32(currentOctet) }
+        octetCount += 1
 
-        guard octets.count == 4 else {
+        guard octetCount == 4 else {
             throw .invalidFormat(String(decoding: bytes, as: UTF8.self))
         }
 
-        self.init(
-            Byte(bitPattern: octets[0]),
-            Byte(bitPattern: octets[1]),
-            Byte(bitPattern: octets[2]),
-            Byte(bitPattern: octets[3])
-        )
+        self.init(rawValue: octets)
     }
 }
 
 extension IETF.RFC.`791`.IPv4.Address {
 
     public init(_ string: some StringProtocol) throws(Error) {
-        try self.init(ascii: string.utf8.map(Byte.init(bitPattern:)))
+        try self.init(ascii: string.utf8.lazy.map(Byte.init(bitPattern:)))
     }
 }
 
