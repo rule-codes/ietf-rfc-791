@@ -64,7 +64,13 @@ extension IETF.RFC.`791`.IHL {
 
 extension IETF.RFC.`791`.IHL: CustomStringConvertible {
     public var description: String {
-        "IHL(\(rawValue) words, \(byteLength) bytes)"
+        var result = "IHL("
+        result.reserveCapacity(32)
+        result += String(rawValue)
+        result += " words, "
+        result += String(byteLength)
+        result += " bytes)"
+        return result
     }
 }
 

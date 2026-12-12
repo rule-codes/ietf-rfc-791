@@ -83,12 +83,15 @@ extension IETF.RFC.`791`.TypeOfService {
 
 extension IETF.RFC.`791`.TypeOfService: CustomStringConvertible {
     public var description: String {
-        var flags: [String] = []
-        if lowDelay { flags.append("LowDelay") }
-        if highThroughput { flags.append("HighThroughput") }
-        if highReliability { flags.append("HighReliability") }
-
-        let flagsString = flags.isEmpty ? "None" : flags.joined(separator: ", ")
-        return "TypeOfService(precedence: \(precedence), flags: [\(flagsString)])"
+        var result = "TypeOfService(precedence: "
+        result.reserveCapacity(112)
+        result += precedence.description
+        result += ", flags: ["
+        if lowDelay { result += "LowDelay" }
+        if highThroughput { result += lowDelay ? ", HighThroughput" : "HighThroughput" }
+        if highReliability { result += lowDelay || highThroughput ? ", HighReliability" : "HighReliability" }
+        if !lowDelay && !highThroughput && !highReliability { result += "None" }
+        result += "])"
+        return result
     }
 }

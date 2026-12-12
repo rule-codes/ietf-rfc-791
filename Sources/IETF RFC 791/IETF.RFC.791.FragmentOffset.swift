@@ -60,7 +60,13 @@ extension IETF.RFC.`791`.FragmentOffset {
 
 extension IETF.RFC.`791`.FragmentOffset: CustomStringConvertible {
     public var description: String {
-        "FragmentOffset(\(rawValue) = \(byteOffset) bytes)"
+        var result = "FragmentOffset("
+        result.reserveCapacity(40)
+        result += String(rawValue)
+        result += " = "
+        result += String(byteOffset)
+        result += " bytes)"
+        return result
     }
 }
 
