@@ -40,15 +40,6 @@ extension IETF.RFC.`791`.FragmentOffset {
         }
         return IETF.RFC.`791`.FragmentOffset(rawValue: UInt16(count / 8))
     }
-
-    @_disfavoredOverload
-    @available(*, deprecated, message: "rewrite: fromByteOffset(Cardinal(UInt($0)))")
-    public static func fromByteOffset(_ bytes: Int) -> IETF.RFC.`791`.FragmentOffset? {
-        guard bytes >= 0 else {
-            return nil
-        }
-        return fromByteOffset(Cardinal(UInt(bytes)))
-    }
 }
 
 extension IETF.RFC.`791`.FragmentOffset {

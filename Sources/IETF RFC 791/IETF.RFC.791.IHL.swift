@@ -51,15 +51,6 @@ extension IETF.RFC.`791`.IHL {
         }
         return IETF.RFC.`791`.IHL(rawValue: UInt8(count / 4))
     }
-
-    @_disfavoredOverload
-    @available(*, deprecated, message: "rewrite: fromByteLength(Cardinal(UInt($0)))")
-    public static func fromByteLength(_ bytes: Int) -> IETF.RFC.`791`.IHL? {
-        guard bytes >= 0 else {
-            return nil
-        }
-        return fromByteLength(Cardinal(UInt(bytes)))
-    }
 }
 
 extension IETF.RFC.`791`.IHL: CustomStringConvertible {

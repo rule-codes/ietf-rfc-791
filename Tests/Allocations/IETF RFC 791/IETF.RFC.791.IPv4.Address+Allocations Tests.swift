@@ -12,7 +12,7 @@
         func `IETF.RFC.791.IPv4.Address.init(ascii:) parses in place`() {
             let bytes: [Byte] = "192.168.1.1".utf8.map(Byte.init(bitPattern:))
             Self.record("IETF.RFC.`791`.IPv4.Address.init(ascii:)", expected: 0) {
-                Benchmark.consume(try? IETF.RFC.`791`.IPv4.Address(ascii: bytes))
+                do { Benchmark.consume(try IETF.RFC.`791`.IPv4.Address(ascii: bytes)) } catch {}
             }
         }
     }

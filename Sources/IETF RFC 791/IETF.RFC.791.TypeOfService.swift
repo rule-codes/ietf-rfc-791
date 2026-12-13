@@ -28,26 +28,6 @@ extension IETF.RFC.`791` {
             if reliability == .high { value |= 0b0000_0100 }
             self.init(__unchecked: (), rawValue: value)
         }
-
-        @_disfavoredOverload
-        @available(
-            *,
-            deprecated,
-            message: "rewrite: .init(precedence: $0, delay: $1 ? .low : .normal, throughput: $2 ? .high : .normal, reliability: $3 ? .high : .normal)"
-        )
-        public init(
-            precedence: Precedence = .routine,
-            lowDelay: Bool = false,
-            highThroughput: Bool = false,
-            highReliability: Bool = false
-        ) {
-            self.init(
-                precedence: precedence,
-                delay: lowDelay ? .low : .normal,
-                throughput: highThroughput ? .high : .normal,
-                reliability: highReliability ? .high : .normal
-            )
-        }
     }
 }
 

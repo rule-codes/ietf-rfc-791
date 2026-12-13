@@ -25,22 +25,6 @@ extension IETF.RFC.`791` {
             if fragment == .followed { pattern |= 0b001 }
             self.init(__unchecked: (), rawValue: pattern)
         }
-
-        @_disfavoredOverload
-        @available(
-            *,
-            deprecated,
-            message: "rewrite: .init(fragmentation: $0 ? .forbidden : .allowed, fragment: $1 ? .followed : .last)"
-        )
-        public init(
-            dontFragment: Bool = false,
-            moreFragments: Bool = false
-        ) {
-            self.init(
-                fragmentation: dontFragment ? .forbidden : .allowed,
-                fragment: moreFragments ? .followed : .last
-            )
-        }
     }
 }
 
