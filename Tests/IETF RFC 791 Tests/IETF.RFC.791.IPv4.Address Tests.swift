@@ -18,6 +18,12 @@ extension IETF.RFC.`791`.IPv4.Address.Test.Unit {
     }
 
     @Test
+    func `builds an address from network byte order`() {
+        let address = IETF.RFC.`791`.IPv4.Address.octetTuple(192, 168, 1, 1)
+        #expect(IETF.RFC.`791`.IPv4.Address(bigEndian: address.bigEndian) == address)
+    }
+
+    @Test
     func `projects the raw value in network byte order`() {
         let address = IETF.RFC.`791`.IPv4.Address.octetTuple(192, 168, 1, 1)
         #expect(UInt32(bigEndian: address.bigEndian) == 0xC0A8_0101)

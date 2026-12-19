@@ -47,6 +47,10 @@ extension IETF.RFC.`791`.IPv4.Address {
     public var bigEndian: UInt32 {
         rawValue.bigEndian
     }
+
+    public init(bigEndian: UInt32) {
+        self.init(__unchecked: (), rawValue: UInt32(bigEndian: bigEndian))
+    }
 }
 
 extension IETF.RFC.`791`.IPv4.Address {
