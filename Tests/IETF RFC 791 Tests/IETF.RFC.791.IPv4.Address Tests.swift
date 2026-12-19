@@ -142,4 +142,13 @@ extension IETF.RFC.`791`.IPv4.Address.Test.Unit {
                 == "Octet 1 value 256 is out of range (must be 0-255)"
         )
     }
+
+    @Test
+    func `reads four octets without a trait`() throws {
+        let address = try IETF.RFC.`791`.IPv4.Address(binary: [Byte(192), Byte(168), Byte(1), Byte(1)])
+        #expect(address.rawValue == 0xC0A8_0101)
+        #expect(throws: IETF.RFC.`791`.IPv4.Address.Error.self) {
+            try IETF.RFC.`791`.IPv4.Address(binary: [Byte(1), Byte(2), Byte(3)])
+        }
+    }
 }

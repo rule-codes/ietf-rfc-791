@@ -158,3 +158,24 @@ extension IETF.RFC.`791`.IPv4.Address {
 
     public static let loopback = IETF.RFC.`791`.IPv4.Address(__unchecked: (), rawValue: 0x7F00_0001)
 }
+
+extension IETF.RFC.`791`.IPv4.Address {
+
+    public init<Bytes: Swift::Collection>(binary bytes: Bytes) throws(Error)
+    where Bytes.Element == Byte {
+        guard bytes.count == 4 else {
+            throw .invalidFormat("Expected 4 bytes, got \(bytes.count)")
+        }
+
+        var iterator = bytes.makeIterator()
+        guard let a = iterator.next(),
+            let b = iterator.next(),
+            let c = iterator.next(),
+            let d = iterator.next()
+        else {
+            preconditionFailure("The source holds at least four bytes")
+        }
+
+        self.init(a, b, c, d)
+    }
+}
