@@ -1,6 +1,6 @@
 extension IETF.RFC.`791` {
 
-    @frozen public struct TypeOfService: RawRepresentable, Hashable, Sendable {
+    @frozen public struct TypeOfService: RawRepresentable, Hashable {
 
         public let rawValue: UInt8
 
@@ -75,3 +75,7 @@ extension IETF.RFC.`791`.TypeOfService: CustomStringConvertible {
         return result
     }
 }
+
+#if Coder
+    extension IETF.RFC.`791`.TypeOfService: Sendable {}
+#endif

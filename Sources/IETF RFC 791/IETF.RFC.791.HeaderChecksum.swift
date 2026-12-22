@@ -2,7 +2,7 @@ public import Byte
 
 extension IETF.RFC.`791` {
 
-    @frozen public struct HeaderChecksum: RawRepresentable, Hashable, Sendable {
+    @frozen public struct HeaderChecksum: RawRepresentable, Hashable {
 
         public let rawValue: UInt16
 
@@ -69,3 +69,7 @@ extension IETF.RFC.`791`.HeaderChecksum {
 
     public static let zero = IETF.RFC.`791`.HeaderChecksum(__unchecked: (), rawValue: 0)
 }
+
+#if Coder
+    extension IETF.RFC.`791`.HeaderChecksum: Sendable {}
+#endif

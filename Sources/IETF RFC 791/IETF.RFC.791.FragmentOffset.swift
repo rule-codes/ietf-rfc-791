@@ -1,6 +1,6 @@
 extension IETF.RFC.`791` {
 
-    @frozen public struct FragmentOffset: RawRepresentable, Hashable, Sendable {
+    @frozen public struct FragmentOffset: RawRepresentable, Hashable {
 
         public let rawValue: UInt16
 
@@ -66,3 +66,7 @@ extension IETF.RFC.`791`.FragmentOffset: Comparable {
         lhs.rawValue < rhs.rawValue
     }
 }
+
+#if Coder
+    extension IETF.RFC.`791`.FragmentOffset: Sendable {}
+#endif

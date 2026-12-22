@@ -2,7 +2,7 @@ public import ASCII
 
 extension IETF.RFC.`791`.IPv4.Address {
 
-    @frozen public enum Error: Swift::Error, Sendable, Equatable {
+    @frozen public enum Error: Swift::Error, Equatable {
 
         case empty
 
@@ -42,3 +42,5 @@ extension IETF.RFC.`791`.IPv4.Address.Error: CustomStringConvertible {
         }
     }
 }
+
+extension IETF.RFC.`791`.IPv4.Address.Error: Swift.Hashable {}

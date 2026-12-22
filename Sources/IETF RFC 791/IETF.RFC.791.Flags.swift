@@ -1,6 +1,6 @@
 extension IETF.RFC.`791` {
 
-    @frozen public struct Flags: RawRepresentable, Hashable, Sendable {
+    @frozen public struct Flags: RawRepresentable, Hashable {
 
         public let rawValue: UInt8
 
@@ -60,3 +60,7 @@ extension IETF.RFC.`791`.Flags: CustomStringConvertible {
         return "Flags(\(flags.joined(separator: ", ")))"
     }
 }
+
+#if Coder
+    extension IETF.RFC.`791`.Flags: Sendable {}
+#endif

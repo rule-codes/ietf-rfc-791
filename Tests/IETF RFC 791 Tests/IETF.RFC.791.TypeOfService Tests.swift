@@ -83,5 +83,6 @@ extension IETF.RFC.`791`.TypeOfService.Test.Unit {
             IETF.RFC.`791`.TypeOfService(precedence: .flash, delay: .low, reliability: .high).description
                 == "TypeOfService(precedence: Flash, flags: [LowDelay, HighReliability])"
         )
+        #expect(IETF.RFC.`791`.TypeOfService.maximizeReliability.description == "TypeOfService(precedence: Routine, flags: [HighReliability])")
     }
 }

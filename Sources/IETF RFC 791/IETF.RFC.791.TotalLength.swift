@@ -1,6 +1,6 @@
 extension IETF.RFC.`791` {
 
-    @frozen public struct TotalLength: RawRepresentable, Hashable, Sendable {
+    @frozen public struct TotalLength: RawRepresentable, Hashable {
 
         public let rawValue: UInt16
 
@@ -50,3 +50,7 @@ extension IETF.RFC.`791`.TotalLength: Comparable {
         lhs.rawValue < rhs.rawValue
     }
 }
+
+#if Coder
+    extension IETF.RFC.`791`.TotalLength: Sendable {}
+#endif

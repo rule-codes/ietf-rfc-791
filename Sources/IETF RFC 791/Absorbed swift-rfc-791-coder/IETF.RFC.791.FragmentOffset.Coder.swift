@@ -30,7 +30,7 @@
             }
             let value = (UInt16(high.bitPattern) << 8 | UInt16(low.bitPattern)) & 0x1FFF
             guard let offset = IETF.RFC.`791`.FragmentOffset(rawValue: value) else {
-                preconditionFailure("A value masked to 13 bits is a valid fragment offset")
+                preconditionFailure()
             }
             return offset
         }

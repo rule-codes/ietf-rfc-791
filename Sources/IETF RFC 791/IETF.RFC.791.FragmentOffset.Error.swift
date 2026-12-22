@@ -1,6 +1,6 @@
 extension IETF.RFC.`791`.FragmentOffset {
 
-    @frozen public enum Error: Swift::Error, Sendable, Equatable {
+    @frozen public enum Error: Swift::Error, Equatable {
 
         case empty
 

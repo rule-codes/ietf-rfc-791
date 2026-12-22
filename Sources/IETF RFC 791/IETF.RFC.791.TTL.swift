@@ -1,6 +1,6 @@
 extension IETF.RFC.`791` {
 
-    @frozen public struct TTL: RawRepresentable, Hashable, Sendable {
+    @frozen public struct TTL: RawRepresentable, Hashable {
 
         public let rawValue: UInt8
 
@@ -56,3 +56,7 @@ extension IETF.RFC.`791`.TTL: ExpressibleByIntegerLiteral {
         self.init(__unchecked: (), rawValue: value)
     }
 }
+
+#if Coder
+    extension IETF.RFC.`791`.TTL: Sendable {}
+#endif

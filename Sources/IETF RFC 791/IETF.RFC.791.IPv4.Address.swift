@@ -3,7 +3,7 @@ public import Byte
 
 extension IETF.RFC.`791`.IPv4 {
 
-    @frozen public struct Address: Hashable, Sendable {
+    @frozen public struct Address: Hashable {
 
         public let rawValue: UInt32
 
@@ -98,7 +98,7 @@ extension IETF.RFC.`791`.IPv4.Address {
                     throw .leadingZero(String(decoding: bytes, as: UTF8.self), position: position)
                 }
                 guard let digit = ASCII.Decimal.value(code) else {
-                    preconditionFailure("A digit code always has a digit value")
+                    preconditionFailure()
                 }
                 currentOctet = currentOctet * 10 + Int(digit)
                 digitCount += 1
@@ -178,9 +178,13 @@ extension IETF.RFC.`791`.IPv4.Address {
             let c = iterator.next(),
             let d = iterator.next()
         else {
-            preconditionFailure("The source holds at least four bytes")
+            preconditionFailure()
         }
 
         self.init(a, b, c, d)
     }
 }
+
+#if Coder
+    extension IETF.RFC.`791`.IPv4.Address: Sendable {}
+#endif

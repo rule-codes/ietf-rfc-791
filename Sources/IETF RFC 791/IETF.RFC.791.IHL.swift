@@ -1,6 +1,6 @@
 extension IETF.RFC.`791` {
 
-    @frozen public struct IHL: RawRepresentable, Hashable, Sendable {
+    @frozen public struct IHL: RawRepresentable, Hashable {
 
         public let rawValue: UInt8
 
@@ -70,3 +70,7 @@ extension IETF.RFC.`791`.IHL: Comparable {
         lhs.rawValue < rhs.rawValue
     }
 }
+
+#if Coder
+    extension IETF.RFC.`791`.IHL: Sendable {}
+#endif

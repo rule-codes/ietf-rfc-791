@@ -1,5 +1,5 @@
 extension IETF.RFC.`791`.IPv4.Address {
-    @frozen public struct Is: Sendable {
+    @frozen public struct Is {
         @usableFromInline
         let address: IETF.RFC.`791`.IPv4.Address
 
@@ -9,3 +9,6 @@ extension IETF.RFC.`791`.IPv4.Address {
         }
     }
 }
+
+extension IETF.RFC.`791`.IPv4.Address.Is: Swift.Equatable {}
+extension IETF.RFC.`791`.IPv4.Address.Is: Swift.Hashable {}

@@ -2,7 +2,7 @@ public import Byte
 
 extension IETF.RFC.`791`.TypeOfService {
 
-    @frozen public enum Error: Swift::Error, Sendable, Equatable {
+    @frozen public enum Error: Swift::Error, Equatable {
 
         case empty
 
@@ -22,3 +22,5 @@ extension IETF.RFC.`791`.TypeOfService.Error: CustomStringConvertible {
         }
     }
 }
+
+extension IETF.RFC.`791`.TypeOfService.Error: Swift.Hashable {}

@@ -33,7 +33,7 @@
                 let c = iterator.next(),
                 let d = iterator.next()
             else {
-                preconditionFailure("The source holds at least four bytes")
+                preconditionFailure()
             }
             source.removeFirst(4)
 

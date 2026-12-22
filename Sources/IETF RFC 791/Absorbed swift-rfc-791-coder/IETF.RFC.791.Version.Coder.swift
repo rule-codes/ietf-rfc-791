@@ -24,7 +24,7 @@
                 throw .empty
             }
             guard let version = IETF.RFC.`791`.Version(rawValue: byte.bitPattern >> 4) else {
-                preconditionFailure("A 4-bit value is a valid IP version")
+                preconditionFailure()
             }
             return version
         }

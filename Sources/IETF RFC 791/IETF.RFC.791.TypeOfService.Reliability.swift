@@ -1,6 +1,6 @@
 extension IETF.RFC.`791`.TypeOfService {
 
-    @frozen public enum Reliability: Hashable, Sendable {
+    @frozen public enum Reliability: Hashable {
         case normal
         case high
     }

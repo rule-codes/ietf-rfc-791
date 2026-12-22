@@ -54,3 +54,7 @@ extension IETF.RFC.`791`.`Protocol`: CustomStringConvertible {
         }
     }
 }
+
+#if Coder
+    extension IETF.RFC.`791`.`Protocol`: Sendable {}
+#endif
