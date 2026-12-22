@@ -45,7 +45,7 @@
         @Test
         func `the binary sibling parses back from exactly four octets`() throws {
             #expect(try IETF.RFC.`791`.IPv4.Address(binary: bytes(192, 168, 1, 1)).description == "192.168.1.1")
-            #expect(throws: IETF.RFC.`791`.IPv4.Address.Error.invalidFormat("Expected 4 bytes, got 3")) {
+            #expect(throws: IETF.RFC.`791`.IPv4.Address.Error.invalidLength(3)) {
                 try IETF.RFC.`791`.IPv4.Address(binary: bytes(192, 168, 1))
             }
         }

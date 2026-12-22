@@ -165,10 +165,11 @@ extension IETF.RFC.`791`.IPv4.Address {
 
 extension IETF.RFC.`791`.IPv4.Address {
 
+    @inlinable
     public init<Bytes: Swift::Collection>(binary bytes: Bytes) throws(Error)
     where Bytes.Element == Byte {
         guard bytes.count == 4 else {
-            throw .invalidFormat("Expected 4 bytes, got \(bytes.count)")
+            throw .invalidLength(bytes.count)
         }
 
         var iterator = bytes.makeIterator()

@@ -13,6 +13,8 @@ extension IETF.RFC.`791`.IPv4.Address {
         case octetOutOfRange(_ value: Int, position: Int)
 
         case leadingZero(_ value: String, position: Int)
+
+        case invalidLength(_ count: Int)
     }
 }
 
@@ -34,6 +36,9 @@ extension IETF.RFC.`791`.IPv4.Address.Error: CustomStringConvertible {
 
         case .leadingZero(let value, let position):
             return "Octet \(position + 1) in '\(value)' has invalid leading zero"
+
+        case .invalidLength(let count):
+            return "Invalid IPv4 address length \(count): expected 4 bytes"
         }
     }
 }
