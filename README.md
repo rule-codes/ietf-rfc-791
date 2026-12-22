@@ -1,16 +1,106 @@
 # ietf-rfc-791
 
-Use this package when you need IPv4 addresses or the individual fields of an IPv4 header as checked values, or the header checksum. Start from `IETF.RFC.`791`.IPv4.Address` for addresses and `IETF.RFC.`791`.HeaderChecksum` for checksums. Each header field, such as `IETF.RFC.`791`.TTL` or `IETF.RFC.`791`.Flags`, is its own type, and the package has no type for a whole header. If you want IPv4 as one namespace, use ietf-rfc-791. If you work with both IPv4 and IPv6 addresses, use ip-address. For `Encodable` and `Decodable`, add the `IETF RFC 791 Foundation Integration` product. To build an address from four `UInt8` values, add the `IETF RFC 791 Standard Library Integration` product.
+Use this package when you need IPv4 addresses or the individual fields of an IPv4 header as checked values, or the header checksum.
 
-## Laws
+Class: standard.
 
-- Address text is exactly four decimal octets from 0 to 255 separated by dots. An octet with a leading zero, such as `01`, is refused.
-- `IETF.RFC.`791`.IPv4.Address.rawValue` holds the first octet in its high bits. `IETF.RFC.`791`.IPv4.Address.bigEndian` gives the value in network byte order. Addresses order by their raw value.
-- `IETF.RFC.`791`.IPv4.Address.class` comes from the leading bits of the first octet alone. Class D is multicast and class E is reserved, so `IETF.RFC.`791`.IPv4.Address.broadcast` counts as reserved.
-- `IETF.RFC.`791`.HeaderChecksum.compute(over:)` takes the one's complement of the one's complement sum of the header's big-endian 16-bit words, so the checksum field must be zero when you compute it. `IETF.RFC.`791`.HeaderChecksum.verify(header:)` is true when the header, with its checksum in place, sums to all ones.
-- A field's coder reads and writes only that field, at its bit position in the header. The version is the high nibble and the header length the low nibble of the same byte. The flags are the top three bits of their byte, and the precedence the top three bits of the type of service byte. A fragment offset is the low 13 bits of two bytes, so reading ignores the flag bits and writing leaves them zero. Combining fields that share a byte is up to you.
-- Multi-byte fields are big-endian. An address's coder reads its four octets as they are on the wire.
-- Reading refuses a header length under five words, a flags byte with the reserved bit set, a type of service byte with either of its two low bits set, and a total length under 20 bytes.
-- `IETF.RFC.`791`.TTL.decremented` is nil only at zero. Decrementing a TTL of 1 gives an expired TTL.
-- A fragment offset counts 8-byte units. `IETF.RFC.`791`.FragmentOffset.fromByteOffset(_:)` takes the byte offset as a `Cardinal` and returns nil for one that is not a multiple of 8 or is over 65528.
-- With `IETF RFC 791 Foundation Integration`, an address encodes as its dotted text and a class as its letter. Every other field encodes as its raw number, and decoding a number the field's range refuses throws a `DecodingError`.
+Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence), from €1,000 a year.
+
+## Install
+
+- `.package(url: "https://github.com/rule-codes/ietf-rfc-791", branch: "main")`
+- `.product(name: "IETF RFC 791", package: "ietf-rfc-791")`
+- `.product(name: "IETF RFC 791 Standard Library Integration", package: "ietf-rfc-791")`
+- `.product(name: "IETF RFC 791 Foundation Integration", package: "ietf-rfc-791")`
+
+## Products
+
+- `IETF RFC 791` (library)
+- `IETF RFC 791 Standard Library Integration` (library)
+- `IETF RFC 791 Foundation Integration` (library)
+
+## Traits
+
+- `Coder`
+
+## Platforms
+
+- macOS 27
+- iOS 27
+- tvOS 27
+- watchOS 27
+- visionOS 27
+
+## Interface
+
+### IETF_RFC_791
+
+- `IETF.RFC.791` (enum)
+- `IETF.RFC.791.Flags` (struct)
+- `IETF.RFC.791.Flags.Coder` (struct)
+- `IETF.RFC.791.Flags.Coder.Failure` (typealias)
+- `IETF.RFC.791.Flags.Coder.Output` (typealias)
+- `IETF.RFC.791.Flags.Error` (enum)
+- `IETF.RFC.791.Flags.Fragment` (enum)
+- `IETF.RFC.791.Flags.Fragmentation` (enum)
+- `IETF.RFC.791.FragmentOffset` (struct)
+- `IETF.RFC.791.FragmentOffset.Coder` (struct)
+- `IETF.RFC.791.FragmentOffset.Coder.Failure` (typealias)
+- `IETF.RFC.791.FragmentOffset.Coder.Output` (typealias)
+- `IETF.RFC.791.FragmentOffset.Error` (enum)
+- `IETF.RFC.791.HeaderChecksum` (struct)
+- `IETF.RFC.791.HeaderChecksum.Coder` (struct)
+- `IETF.RFC.791.HeaderChecksum.Coder.Failure` (typealias)
+- `IETF.RFC.791.HeaderChecksum.Coder.Output` (typealias)
+- `IETF.RFC.791.HeaderChecksum.Error` (enum)
+- `IETF.RFC.791.IHL` (struct)
+- `IETF.RFC.791.IHL.Coder` (struct)
+- `IETF.RFC.791.IHL.Coder.Failure` (typealias)
+- `IETF.RFC.791.IHL.Coder.Output` (typealias)
+- `IETF.RFC.791.IHL.Error` (enum)
+- `IETF.RFC.791.IPv4` (enum)
+- `IETF.RFC.791.IPv4.Address` (struct)
+- `IETF.RFC.791.IPv4.Address.Class` (enum)
+- `IETF.RFC.791.IPv4.Address.Coder` (struct)
+- `IETF.RFC.791.IPv4.Address.Coder.Failure` (typealias)
+- `IETF.RFC.791.IPv4.Address.Coder.Output` (typealias)
+- `IETF.RFC.791.IPv4.Address.Error` (enum)
+- `IETF.RFC.791.IPv4.Address.Is` (struct)
+- `IETF.RFC.791.Identification` (struct)
+- `IETF.RFC.791.Identification.Coder` (struct)
+- `IETF.RFC.791.Identification.Coder.Failure` (typealias)
+- `IETF.RFC.791.Identification.Coder.Output` (typealias)
+- `IETF.RFC.791.Identification.Error` (enum)
+- `IETF.RFC.791.Precedence` (struct)
+- `IETF.RFC.791.Precedence.Coder` (struct)
+- `IETF.RFC.791.Precedence.Coder.Failure` (typealias)
+- `IETF.RFC.791.Precedence.Coder.Output` (typealias)
+- `IETF.RFC.791.Precedence.Error` (enum)
+- `IETF.RFC.791.Protocol` (struct)
+- `IETF.RFC.791.Protocol.Coder` (struct)
+- `IETF.RFC.791.Protocol.Coder.Failure` (typealias)
+- `IETF.RFC.791.Protocol.Coder.Output` (typealias)
+- `IETF.RFC.791.Protocol.Error` (enum)
+- `IETF.RFC.791.TTL` (struct)
+- `IETF.RFC.791.TTL.Coder` (struct)
+- `IETF.RFC.791.TTL.Coder.Failure` (typealias)
+- `IETF.RFC.791.TTL.Coder.Output` (typealias)
+- `IETF.RFC.791.TTL.Error` (enum)
+- `IETF.RFC.791.TotalLength` (struct)
+- `IETF.RFC.791.TotalLength.Coder` (struct)
+- `IETF.RFC.791.TotalLength.Coder.Failure` (typealias)
+- `IETF.RFC.791.TotalLength.Coder.Output` (typealias)
+- `IETF.RFC.791.TotalLength.Error` (enum)
+- `IETF.RFC.791.TypeOfService` (struct)
+- `IETF.RFC.791.TypeOfService.Coder` (struct)
+- `IETF.RFC.791.TypeOfService.Coder.Failure` (typealias)
+- `IETF.RFC.791.TypeOfService.Coder.Output` (typealias)
+- `IETF.RFC.791.TypeOfService.Delay` (enum)
+- `IETF.RFC.791.TypeOfService.Error` (enum)
+- `IETF.RFC.791.TypeOfService.Reliability` (enum)
+- `IETF.RFC.791.TypeOfService.Throughput` (enum)
+- `IETF.RFC.791.Version` (struct)
+- `IETF.RFC.791.Version.Coder` (struct)
+- `IETF.RFC.791.Version.Coder.Failure` (typealias)
+- `IETF.RFC.791.Version.Coder.Output` (typealias)
+- `IETF.RFC.791.Version.Error` (enum)
