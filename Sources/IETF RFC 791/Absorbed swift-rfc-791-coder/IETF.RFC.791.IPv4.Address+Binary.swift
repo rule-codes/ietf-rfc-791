@@ -23,17 +23,15 @@
             from source: inout Source
         ) throws(Binary.Parse.Failure) -> Self
         where Source.Element == Byte {
-            var iterator = source.makeIterator()
-            guard let a = iterator.next(),
-                let b = iterator.next(),
-                let c = iterator.next(),
-                let d = iterator.next()
-            else {
+            let address: Self
+            do throws(Error) {
+                address = try Self(binary: source.prefix(4))
+            } catch {
                 throw .insufficient(needed: 4)
             }
             source.removeFirst(4)
 
-            return IETF.RFC.`791`.IPv4.Address(a, b, c, d)
+            return address
         }
     }
 #endif
