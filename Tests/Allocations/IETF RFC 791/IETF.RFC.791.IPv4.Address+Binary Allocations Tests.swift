@@ -27,7 +27,7 @@
         //   one allocation.
         @Test
         func `IETF.RFC.791.IPv4.Address.parse(from:) takes its bytes in place`() {
-            var source = [Byte](repeating: 7, count: 4096)
+            var source = [Byte](repeating: Byte(bitPattern: 7), count: 4096)
             Self.record("IETF.RFC.`791`.IPv4.Address.parse(from:)", expected: 0) {
                 do { Benchmark.consume(try IETF.RFC.`791`.IPv4.Address.parse(from: &source)) } catch {}
             }
