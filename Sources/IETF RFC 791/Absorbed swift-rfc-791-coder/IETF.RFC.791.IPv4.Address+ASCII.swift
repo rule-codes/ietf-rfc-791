@@ -15,10 +15,11 @@
 
             buffer.reserveCapacity(15)
 
+            let zero: UInt8 = 0x30
             func appendDecimal(_ value: UInt8) {
-                if value >= 100 { buffer.append(ASCII.Code(ASCII.Character.Graphic.`0` + value / 100)) }
-                if value >= 10 { buffer.append(ASCII.Code(ASCII.Character.Graphic.`0` + value / 10 % 10)) }
-                buffer.append(ASCII.Code(ASCII.Character.Graphic.`0` + value % 10))
+                if value >= 100 { buffer.append(ASCII.Code(zero + value / 100)) }
+                if value >= 10 { buffer.append(ASCII.Code(zero + value / 10 % 10)) }
+                buffer.append(ASCII.Code(zero + value % 10))
             }
 
             appendDecimal(a.bitPattern)

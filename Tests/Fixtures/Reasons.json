@@ -1,0 +1,9 @@
+[
+  {
+    "place": "Sources/IETF RFC 791/Absorbed swift-rfc-791-coder/IETF.RFC.791.IPv4.Address+Binary.swift parse index",
+    "digest": "7cbef7e858c7195a-9f9a5772d74ea36d",
+    "claim": "safe",
+    "reason": "parse(from:) reaches source.removeFirst(4) only after the guard above it took four elements, a, b, c and d, from an iterator of the same source, and nothing changes source in between, so it holds at least four elements. A shorter source leaves through that guard's throw.",
+    "writer": 9827
+  }
+]
