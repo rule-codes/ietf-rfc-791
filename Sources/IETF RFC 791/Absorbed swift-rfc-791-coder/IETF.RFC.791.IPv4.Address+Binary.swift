@@ -23,17 +23,13 @@
             from source: inout Source
         ) throws(Binary.Parse.Failure) -> Self
         where Source.Element == Byte {
-            guard source.count >= 4 else {
-                throw .insufficient(needed: 4)
-            }
-
             var iterator = source.makeIterator()
             guard let a = iterator.next(),
                 let b = iterator.next(),
                 let c = iterator.next(),
                 let d = iterator.next()
             else {
-                preconditionFailure()
+                throw .insufficient(needed: 4)
             }
             source.removeFirst(4)
 

@@ -42,14 +42,10 @@ extension IETF.RFC.`791`.IHL {
 extension IETF.RFC.`791`.IHL {
 
     public static func fromByteLength(_ bytes: Cardinal) -> IETF.RFC.`791`.IHL? {
-        guard bytes >= 20, bytes <= 60 else {
+        guard let count = UInt8(exactly: UInt(bytes)), count % 4 == 0 else {
             return nil
         }
-        let count = Int(bitPattern: bytes)
-        guard count % 4 == 0 else {
-            return nil
-        }
-        return IETF.RFC.`791`.IHL(rawValue: UInt8(count / 4))
+        return IETF.RFC.`791`.IHL(rawValue: count / 4)
     }
 }
 

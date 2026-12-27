@@ -122,4 +122,34 @@ extension IETF.RFC.`791`.HeaderChecksum.Test.Unit {
         #expect(IETF.RFC.`791`.HeaderChecksum(rawValue: 0xB861).description == "0xB861")
         #expect(IETF.RFC.`791`.HeaderChecksum(rawValue: 0x0001).description == "0x1")
     }
+
+    @Test
+    func `sums a header longer than 65537 words`() {
+        for count in [131_074, 131_076, 131_078, 400_000] {
+            let ones = [Byte](repeating: Byte(bitPattern: 0xFF), count: count)
+            #expect(IETF.RFC.`791`.HeaderChecksum.compute(over: ones).rawValue == 0)
+            #expect(IETF.RFC.`791`.HeaderChecksum.verify(header: ones))
+        }
+    }
+
+    @Test
+    func `the checksum is the complement of the word sum modulo 65535`() {
+        var state: UInt64 = 791
+        var headers = [[0, 0], [0, 1], [1, 0xFFFE], [0xFFFE, 0xFFFF], [0xFFFF, 0xFFFF], [0x8000, 0x8000]] as [[UInt16]]
+        for count in [1, 2, 3, 10, 750, 70_000] {
+            headers.append(
+                (0..<count).map { _ in
+                    state = state &* 6_364_136_223_846_793_005 &+ 1_442_695_040_888_963_407
+                    return UInt16(truncatingIfNeeded: state >> 48)
+                }
+            )
+        }
+        for words in headers {
+            let total = words.reduce(UInt64(0)) { $0 + UInt64($1) }
+            let sum = total == 0 ? 0 : UInt16((total - 1) % 0xFFFF + 1)
+            let header = words.flatMap { bytes(UInt8($0 >> 8), UInt8($0 & 0xFF)) }
+            #expect(IETF.RFC.`791`.HeaderChecksum.compute(over: header).rawValue == ~sum)
+            #expect(IETF.RFC.`791`.HeaderChecksum.verify(header: header) == (sum == 0xFFFF))
+        }
+    }
 }

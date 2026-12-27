@@ -60,11 +60,27 @@
         }
 
         @Test
+        func `Binary.Parseable reads a source of exactly four octets`() throws {
+            var source = bytes(10, 0, 0, 1)
+            #expect(try IETF.RFC.`791`.IPv4.Address.parse(from: &source) == .octetTuple(10, 0, 0, 1))
+            #expect(source.isEmpty)
+        }
+
+        @Test
+        func `the text sibling writes every octet value as the standard library does`() {
+            for value in UInt8.min...UInt8.max {
+                let address = IETF.RFC.`791`.IPv4.Address.octetTuple(value, 0, 255, value)
+                #expect(address.serialized == [Byte](utf8: "\(value).0.255.\(value)"))
+            }
+        }
+
+        @Test
         func `Binary.Parseable rejects fewer than four octets`() {
             var source = bytes(192, 168, 1)
             #expect(throws: Binary.Parse.Failure.insufficient(needed: 4)) {
                 try IETF.RFC.`791`.IPv4.Address.parse(from: &source)
             }
+            #expect(source == bytes(192, 168, 1))
         }
     }
 #endif

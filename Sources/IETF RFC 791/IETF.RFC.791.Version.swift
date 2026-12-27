@@ -19,6 +19,13 @@ extension IETF.RFC.`791` {
 
 extension IETF.RFC.`791`.Version {
 
+    init(versionAndHeaderLength octet: UInt8) {
+        self.init(__unchecked: (), rawValue: octet >> 4)
+    }
+}
+
+extension IETF.RFC.`791`.Version {
+
     public static let v4 = IETF.RFC.`791`.Version(__unchecked: (), rawValue: 4)
 
     public static let v6 = IETF.RFC.`791`.Version(__unchecked: (), rawValue: 6)

@@ -85,4 +85,20 @@ extension IETF.RFC.`791`.TypeOfService.Test.Unit {
         )
         #expect(IETF.RFC.`791`.TypeOfService.maximizeReliability.description == "TypeOfService(precedence: Routine, flags: [HighReliability])")
     }
+
+    @Test
+    func `describes high throughput alone and beside the other flags`() {
+        #expect(
+            IETF.RFC.`791`.TypeOfService.maximizeThroughput.description
+                == "TypeOfService(precedence: Routine, flags: [HighThroughput])"
+        )
+        #expect(
+            IETF.RFC.`791`.TypeOfService(throughput: .high, reliability: .high).description
+                == "TypeOfService(precedence: Routine, flags: [HighThroughput, HighReliability])"
+        )
+        #expect(
+            IETF.RFC.`791`.TypeOfService(delay: .low, throughput: .high, reliability: .high).description
+                == "TypeOfService(precedence: Routine, flags: [LowDelay, HighThroughput, HighReliability])"
+        )
+    }
 }

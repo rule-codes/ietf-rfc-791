@@ -76,4 +76,15 @@ extension IETF.RFC.`791`.IHL.Test.Unit {
         #expect(IETF.RFC.`791`.IHL.minimum < IETF.RFC.`791`.IHL.maximum)
         #expect(IETF.RFC.`791`.IHL(rawValue: 6)! < IETF.RFC.`791`.IHL(rawValue: 10)!)
     }
+
+    @Test
+    func `derives a word count from exactly the aligned lengths of 20 through 60 bytes`() {
+        for words in 0...80 {
+            for rest in 0..<4 {
+                let length = IETF.RFC.`791`.IHL.fromByteLength(Cardinal(UInt(words * 4 + rest)))
+                #expect(length?.byteLength == (rest == 0 && (5...15).contains(words) ? words * 4 : nil))
+            }
+        }
+        #expect(IETF.RFC.`791`.IHL.fromByteLength(.max) == nil)
+    }
 }

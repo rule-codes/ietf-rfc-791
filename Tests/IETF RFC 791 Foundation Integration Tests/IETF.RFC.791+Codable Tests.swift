@@ -32,10 +32,20 @@ extension `IETF.RFC.791+Codable Tests` {
 
         @Test
         func `an address class codes as its letter`() throws {
-            let encoded = try JSONEncoder().encode(IETF.RFC.`791`.IPv4.Address.Class.d)
+            let letters: [(IETF.RFC.`791`.IPv4.Address.Class, String)] = [(.a, "A"), (.b, "B"), (.c, "C"), (.d, "D"), (.e, "E")]
+            for (value, letter) in letters {
+                let encoded = try JSONEncoder().encode(value)
 
-            #expect(String(decoding: encoded, as: UTF8.self) == #""D""#)
-            #expect(try JSONDecoder().decode(IETF.RFC.`791`.IPv4.Address.Class.self, from: encoded) == .d)
+                #expect(String(decoding: encoded, as: UTF8.self) == "\"\(letter)\"")
+                #expect(try JSONDecoder().decode(IETF.RFC.`791`.IPv4.Address.Class.self, from: encoded) == value)
+            }
+        }
+
+        @Test
+        func `an unknown address class fails to decode`() {
+            #expect(throws: DecodingError.self) {
+                try JSONDecoder().decode(IETF.RFC.`791`.IPv4.Address.Class.self, from: Data(#""F""#.utf8))
+            }
         }
 
         @Test

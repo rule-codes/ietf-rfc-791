@@ -1,3 +1,4 @@
+import ASCII
 import Byte
 import IETF_RFC_791
 import Testing
@@ -156,5 +157,65 @@ extension IETF.RFC.`791`.IPv4.Address.Test.Unit {
         #expect(throws: IETF.RFC.`791`.IPv4.Address.Error.self) {
             try IETF.RFC.`791`.IPv4.Address(binary: [Byte(1), Byte(2), Byte(3)])
         }
+    }
+
+    @Test
+    func `rejects any length but four octets`() {
+        #expect(throws: IETF.RFC.`791`.IPv4.Address.Error.invalidLength(0)) {
+            try IETF.RFC.`791`.IPv4.Address(binary: bytes())
+        }
+        #expect(throws: IETF.RFC.`791`.IPv4.Address.Error.invalidLength(3)) {
+            try IETF.RFC.`791`.IPv4.Address(binary: bytes(1, 2, 3))
+        }
+        #expect(throws: IETF.RFC.`791`.IPv4.Address.Error.invalidLength(5)) {
+            try IETF.RFC.`791`.IPv4.Address(binary: bytes(1, 2, 3, 4, 5))
+        }
+    }
+
+    @Test(arguments: [".1.2.3", "1..2.3", "1.2.3.", "1.2.3", "1.2.3.4.", ".", "1.2.3.\u{E9}", "256.2.3.\u{E9}", "01.2.3.\u{E9}", "x.2.3.\u{E9}"])
+    func `rejects text that is not four octets of ASCII`(text: String) {
+        #expect(throws: IETF.RFC.`791`.IPv4.Address.Error.invalidFormat(text)) {
+            try IETF.RFC.`791`.IPv4.Address(text)
+        }
+    }
+
+    @Test
+    func `names the first fault and the octet that holds it`() throws {
+        let letter = try ASCII.Code(Byte(bitPattern: 0x78))
+        #expect(throws: IETF.RFC.`791`.IPv4.Address.Error.invalidCharacter("1.2.x.4", code: letter, position: 2)) {
+            try IETF.RFC.`791`.IPv4.Address("1.2.x.4")
+        }
+        #expect(throws: IETF.RFC.`791`.IPv4.Address.Error.octetOutOfRange(2550, position: 1)) {
+            try IETF.RFC.`791`.IPv4.Address("1.2550.0.0")
+        }
+        #expect(throws: IETF.RFC.`791`.IPv4.Address.Error.octetOutOfRange(300, position: 4)) {
+            try IETF.RFC.`791`.IPv4.Address("1.1.1.1.300")
+        }
+        #expect(throws: IETF.RFC.`791`.IPv4.Address.Error.leadingZero("1.00.0.0", position: 1)) {
+            try IETF.RFC.`791`.IPv4.Address("1.00.0.0")
+        }
+    }
+
+    @Test
+    func `reads every octet value in every position`() throws {
+        for value in UInt8.min...UInt8.max {
+            #expect(try IETF.RFC.`791`.IPv4.Address("\(value).0.0.0") == .octetTuple(value, 0, 0, 0))
+            #expect(try IETF.RFC.`791`.IPv4.Address("0.\(value).0.0") == .octetTuple(0, value, 0, 0))
+            #expect(try IETF.RFC.`791`.IPv4.Address("0.0.\(value).0") == .octetTuple(0, 0, value, 0))
+            #expect(try IETF.RFC.`791`.IPv4.Address("0.0.0.\(value)") == .octetTuple(0, 0, 0, value))
+        }
+    }
+
+    @Test
+    func `describes an error at any position`() throws {
+        typealias Error = IETF.RFC.`791`.IPv4.Address.Error
+        let letter = try ASCII.Code(Byte(bitPattern: 0x78))
+        #expect(Error.octetOutOfRange(300, position: .max).description == "Octet 9223372036854775808 value 300 is out of range (must be 0-255)")
+        #expect(Error.octetOutOfRange(300, position: .min).description == "Octet -9223372036854775807 value 300 is out of range (must be 0-255)")
+        #expect(Error.leadingZero("a", position: .max).description == "Octet 9223372036854775808 in 'a' has invalid leading zero")
+        #expect(
+            Error.invalidCharacter("a", code: letter, position: .max).description
+                == "Invalid character 0x78 in octet 9223372036854775808 of 'a'"
+        )
     }
 }

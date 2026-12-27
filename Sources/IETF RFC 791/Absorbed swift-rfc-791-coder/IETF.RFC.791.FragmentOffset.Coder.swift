@@ -28,11 +28,7 @@
                 input.seek(to: start)
                 throw .insufficientBytes
             }
-            let value = (UInt16(high.bitPattern) << 8 | UInt16(low.bitPattern)) & 0x1FFF
-            guard let offset = IETF.RFC.`791`.FragmentOffset(rawValue: value) else {
-                preconditionFailure()
-            }
-            return offset
+            return IETF.RFC.`791`.FragmentOffset(flagsAndOffset: UInt16(high.bitPattern) << 8 | UInt16(low.bitPattern))
         }
 
         public borrowing func serialize(_ output: Output, into buffer: inout Buffer) throws(Failure) {

@@ -62,73 +62,70 @@ extension IETF.RFC.`791`.IPv4.Address {
             throw .empty
         }
 
-        do throws(ASCII.Code.Error) {
-            for byte in bytes {
-                _ = try ASCII.Code(byte)
-            }
-        } catch {
-            throw .invalidFormat(String(decoding: bytes, as: UTF8.self))
-        }
-
         var octets: UInt32 = 0
-        var octetCount = 0
-
-        var currentOctet: Int = 0
-        var digitCount = 0
+        var octet: UInt8?
         var position = 0
 
         for byte in bytes {
-            let code = ASCII.Code(unchecked: byte)
+            let code = try Self.code(byte, of: bytes)
             if code == ASCII.Code.period {
 
-                guard digitCount > 0 else {
+                guard let complete = octet else {
                     throw .invalidFormat(String(decoding: bytes, as: UTF8.self))
                 }
-                guard currentOctet <= 255 else {
-                    throw .octetOutOfRange(currentOctet, position: position)
-                }
-                if octetCount < 4 { octets = octets << 8 | UInt32(currentOctet) }
-                octetCount += 1
-                currentOctet = 0
-                digitCount = 0
+                octets = octets << 8 | UInt32(complete)
+                octet = nil
                 position += 1
-            } else if code.isDigit {
+            } else if let digit = ASCII.Decimal.value(code) {
 
-                if digitCount == 1, currentOctet == 0 {
-                    throw .leadingZero(String(decoding: bytes, as: UTF8.self), position: position)
+                if octet == 0 {
+                    throw Self.fault(.leadingZero(String(decoding: bytes, as: UTF8.self), position: position), in: bytes)
                 }
-                guard let digit = ASCII.Decimal.value(code) else {
-                    preconditionFailure()
+                let value = Int(octet ?? 0) * 10 + Int(digit)
+                guard let next = UInt8(exactly: value) else {
+                    throw Self.fault(.octetOutOfRange(value, position: position), in: bytes)
                 }
-                currentOctet = currentOctet * 10 + Int(digit)
-                digitCount += 1
-
-                if currentOctet > 255 {
-                    throw .octetOutOfRange(currentOctet, position: position)
-                }
+                octet = next
             } else {
-                throw .invalidCharacter(
-                    String(decoding: bytes, as: UTF8.self),
-                    code: code,
-                    position: position
+                throw Self.fault(
+                    .invalidCharacter(String(decoding: bytes, as: UTF8.self), code: code, position: position),
+                    in: bytes
                 )
             }
         }
 
-        guard digitCount > 0 else {
-            throw .invalidFormat(String(decoding: bytes, as: UTF8.self))
-        }
-        guard currentOctet <= 255 else {
-            throw .octetOutOfRange(currentOctet, position: position)
-        }
-        if octetCount < 4 { octets = octets << 8 | UInt32(currentOctet) }
-        octetCount += 1
-
-        guard octetCount == 4 else {
+        guard let last = octet, position == 3 else {
             throw .invalidFormat(String(decoding: bytes, as: UTF8.self))
         }
 
-        self.init(rawValue: octets)
+        self.init(rawValue: octets << 8 | UInt32(last))
+    }
+
+    @inlinable
+    static func code<Bytes: Swift::Collection>(
+        _ byte: Byte,
+        of bytes: Bytes
+    ) throws(Error) -> ASCII.Code where Bytes.Element == Byte {
+        do throws(ASCII.Code.Error) {
+            return try ASCII.Code(byte)
+        } catch {
+            throw .invalidFormat(String(decoding: bytes, as: UTF8.self))
+        }
+    }
+
+    @inlinable
+    static func fault<Bytes: Swift::Collection>(
+        _ error: IETF.RFC.`791`.IPv4.Address.Error,
+        in bytes: Bytes
+    ) -> IETF.RFC.`791`.IPv4.Address.Error where Bytes.Element == Byte {
+        do throws(Error) {
+            for byte in bytes {
+                _ = try code(byte, of: bytes)
+            }
+            return error
+        } catch {
+            return error
+        }
     }
 }
 
@@ -168,17 +165,14 @@ extension IETF.RFC.`791`.IPv4.Address {
     @inlinable
     public init<Bytes: Swift::Collection>(binary bytes: Bytes) throws(Error)
     where Bytes.Element == Byte {
-        guard bytes.count == 4 else {
-            throw .invalidLength(bytes.count)
-        }
-
         var iterator = bytes.makeIterator()
         guard let a = iterator.next(),
             let b = iterator.next(),
             let c = iterator.next(),
-            let d = iterator.next()
+            let d = iterator.next(),
+            iterator.next() == nil
         else {
-            preconditionFailure()
+            throw .invalidLength(bytes.count)
         }
 
         self.init(a, b, c, d)

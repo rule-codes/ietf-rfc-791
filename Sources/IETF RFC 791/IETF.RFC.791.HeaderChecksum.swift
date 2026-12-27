@@ -23,39 +23,32 @@ extension IETF.RFC.`791`.HeaderChecksum {
     public static func compute<Bytes: Swift::Collection>(
         over header: Bytes
     ) -> IETF.RFC.`791`.HeaderChecksum where Bytes.Element == Byte {
-        var sum: UInt32 = 0
-        var iterator = header.makeIterator()
-
-        while let high = iterator.next() {
-            let low = iterator.next()?.bitPattern ?? 0
-            sum += UInt32(high.bitPattern) << 8 | UInt32(low)
-        }
-
-        while sum > 0xFFFF {
-            sum = (sum & 0xFFFF) + (sum >> 16)
-        }
-
-        let checksum = UInt16(~sum & 0xFFFF)
-        return IETF.RFC.`791`.HeaderChecksum(__unchecked: (), rawValue: checksum)
+        IETF.RFC.`791`.HeaderChecksum(__unchecked: (), rawValue: ~sum(of: header))
     }
 
     @inlinable
     public static func verify<Bytes: Swift::Collection>(
         header: Bytes
     ) -> Bool where Bytes.Element == Byte {
-        var sum: UInt32 = 0
+        sum(of: header) == 0xFFFF
+    }
+
+    @inlinable
+    static func sum<Bytes: Swift::Collection>(
+        of header: Bytes
+    ) -> UInt16 where Bytes.Element == Byte {
+        var sum: UInt128 = 0
         var iterator = header.makeIterator()
 
         while let high = iterator.next() {
             let low = iterator.next()?.bitPattern ?? 0
-            sum += UInt32(high.bitPattern) << 8 | UInt32(low)
+            sum &+= UInt128(UInt32(high.bitPattern) << 8 | UInt32(low))
         }
 
         while sum > 0xFFFF {
             sum = (sum & 0xFFFF) + (sum >> 16)
         }
-
-        return sum == 0xFFFF
+        return UInt16(truncatingIfNeeded: sum)
     }
 }
 

@@ -23,10 +23,7 @@
             guard let byte = input.next() else {
                 throw .empty
             }
-            guard let version = IETF.RFC.`791`.Version(rawValue: byte.bitPattern >> 4) else {
-                preconditionFailure()
-            }
-            return version
+            return IETF.RFC.`791`.Version(versionAndHeaderLength: byte.bitPattern)
         }
 
         public borrowing func serialize(_ output: Output, into buffer: inout Buffer) throws(Failure) {

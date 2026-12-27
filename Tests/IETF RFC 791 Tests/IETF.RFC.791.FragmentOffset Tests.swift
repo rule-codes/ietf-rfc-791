@@ -61,4 +61,12 @@ extension IETF.RFC.`791`.FragmentOffset.Test.Unit {
         #expect(IETF.RFC.`791`.FragmentOffset.zero < IETF.RFC.`791`.FragmentOffset.maximum)
         #expect(IETF.RFC.`791`.FragmentOffset(rawValue: 100)! < IETF.RFC.`791`.FragmentOffset(rawValue: 200)!)
     }
+
+    @Test
+    func `rejects every byte offset past the last unit`() {
+        for offset in UInt(65529)...65552 {
+            #expect(IETF.RFC.`791`.FragmentOffset.fromByteOffset(Cardinal(offset)) == nil)
+        }
+        #expect(IETF.RFC.`791`.FragmentOffset.fromByteOffset(.max) == nil)
+    }
 }

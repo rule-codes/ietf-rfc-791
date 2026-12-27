@@ -19,6 +19,13 @@ extension IETF.RFC.`791` {
 
 extension IETF.RFC.`791`.FragmentOffset {
 
+    init(flagsAndOffset field: UInt16) {
+        self.init(__unchecked: (), rawValue: field & 0x1FFF)
+    }
+}
+
+extension IETF.RFC.`791`.FragmentOffset {
+
     public var byteOffset: Int {
         Int(rawValue) * 8
     }
@@ -31,14 +38,10 @@ extension IETF.RFC.`791`.FragmentOffset {
 extension IETF.RFC.`791`.FragmentOffset {
 
     public static func fromByteOffset(_ bytes: Cardinal) -> IETF.RFC.`791`.FragmentOffset? {
-        guard bytes <= 65528 else {
+        guard let count = UInt16(exactly: UInt(bytes)), count % 8 == 0 else {
             return nil
         }
-        let count = Int(bitPattern: bytes)
-        guard count % 8 == 0 else {
-            return nil
-        }
-        return IETF.RFC.`791`.FragmentOffset(rawValue: UInt16(count / 8))
+        return IETF.RFC.`791`.FragmentOffset(rawValue: count / 8)
     }
 }
 

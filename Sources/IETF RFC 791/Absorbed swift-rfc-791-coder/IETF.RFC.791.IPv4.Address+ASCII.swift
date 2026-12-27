@@ -16,28 +16,9 @@
             buffer.reserveCapacity(15)
 
             func appendDecimal(_ value: UInt8) {
-
-                if value < 10 {
-                    buffer.append(ASCII.Code(ASCII.Code.`0`.underlying &+ value))
-                    return
-                }
-
-                if value < 100 {
-                    let tens = value / 10
-                    let ones = value % 10
-                    buffer.append(ASCII.Code(ASCII.Code.`0`.underlying &+ tens))
-                    buffer.append(ASCII.Code(ASCII.Code.`0`.underlying &+ ones))
-                    return
-                }
-
-                let hundreds = value / 100
-                let remainder = value % 100
-                let tens = remainder / 10
-                let ones = remainder % 10
-
-                buffer.append(ASCII.Code(ASCII.Code.`0`.underlying &+ hundreds))
-                buffer.append(ASCII.Code(ASCII.Code.`0`.underlying &+ tens))
-                buffer.append(ASCII.Code(ASCII.Code.`0`.underlying &+ ones))
+                if value >= 100 { buffer.append(ASCII.Code(ASCII.Character.Graphic.`0` + value / 100)) }
+                if value >= 10 { buffer.append(ASCII.Code(ASCII.Character.Graphic.`0` + value / 10 % 10)) }
+                buffer.append(ASCII.Code(ASCII.Character.Graphic.`0` + value % 10))
             }
 
             appendDecimal(a.bitPattern)

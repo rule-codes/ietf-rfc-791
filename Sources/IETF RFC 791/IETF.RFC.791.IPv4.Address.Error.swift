@@ -29,13 +29,13 @@ extension IETF.RFC.`791`.IPv4.Address.Error: CustomStringConvertible {
 
         case .invalidCharacter(let value, let code, let position):
             let hex = String(code.underlying, radix: 16).uppercased()
-            return "Invalid character 0x\(hex) in octet \(position + 1) of '\(value)'"
+            return "Invalid character 0x\(hex) in octet \(Int128(position) + 1) of '\(value)'"
 
         case .octetOutOfRange(let value, let position):
-            return "Octet \(position + 1) value \(value) is out of range (must be 0-255)"
+            return "Octet \(Int128(position) + 1) value \(value) is out of range (must be 0-255)"
 
         case .leadingZero(let value, let position):
-            return "Octet \(position + 1) in '\(value)' has invalid leading zero"
+            return "Octet \(Int128(position) + 1) in '\(value)' has invalid leading zero"
 
         case .invalidLength(let count):
             return "Invalid IPv4 address length \(count): expected 4 bytes"

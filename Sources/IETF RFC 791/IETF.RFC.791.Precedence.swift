@@ -53,8 +53,7 @@ extension IETF.RFC.`791`.Precedence: CustomStringConvertible {
         case 4: return "Flash Override"
         case 5: return "CRITIC/ECP"
         case 6: return "Internetwork Control"
-        case 7: return "Network Control"
-        default: return "Unknown(\(rawValue))"
+        default: return "Network Control"
         }
     }
 }
