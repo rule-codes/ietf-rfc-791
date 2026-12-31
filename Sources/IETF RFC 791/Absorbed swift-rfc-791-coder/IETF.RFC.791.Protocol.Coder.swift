@@ -30,4 +30,7 @@
             Output.serialize(output, into: &buffer)
         }
     }
+
+    extension IETF.RFC.`791`.`Protocol`.Coder: Swift.Equatable where Input: Swift.Equatable, Buffer: Swift.Equatable {}
+    extension IETF.RFC.`791`.`Protocol`.Coder: Swift.Hashable where Input: Swift.Hashable, Buffer: Swift.Hashable {}
 #endif

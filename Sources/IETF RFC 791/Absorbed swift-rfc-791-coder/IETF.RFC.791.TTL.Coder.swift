@@ -30,4 +30,7 @@
             IETF.RFC.`791`.TTL.serialize(output, into: &buffer)
         }
     }
+
+    extension IETF.RFC.`791`.TTL.Coder: Swift.Equatable where Input: Swift.Equatable, Buffer: Swift.Equatable {}
+    extension IETF.RFC.`791`.TTL.Coder: Swift.Hashable where Input: Swift.Hashable, Buffer: Swift.Hashable {}
 #endif

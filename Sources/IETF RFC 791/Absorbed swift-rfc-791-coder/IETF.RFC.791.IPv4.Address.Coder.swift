@@ -38,4 +38,7 @@
             buffer.append(d)
         }
     }
+
+    extension IETF.RFC.`791`.IPv4.Address.Coder: Swift.Equatable where Input: Swift.Equatable, Buffer: Swift.Equatable {}
+    extension IETF.RFC.`791`.IPv4.Address.Coder: Swift.Hashable where Input: Swift.Hashable, Buffer: Swift.Hashable {}
 #endif

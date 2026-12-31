@@ -35,4 +35,7 @@
             IETF.RFC.`791`.TypeOfService.serialize(output, into: &buffer)
         }
     }
+
+    extension IETF.RFC.`791`.TypeOfService.Coder: Swift.Equatable where Input: Swift.Equatable, Buffer: Swift.Equatable {}
+    extension IETF.RFC.`791`.TypeOfService.Coder: Swift.Hashable where Input: Swift.Hashable, Buffer: Swift.Hashable {}
 #endif
