@@ -1,3 +1,5 @@
+import Byte
+
 extension IETF.RFC.`791` {
 
     @frozen public struct TypeOfService: RawRepresentable, Hashable {
@@ -28,6 +30,13 @@ extension IETF.RFC.`791` {
             if reliability == .high { value |= 0b0000_0100 }
             self.init(__unchecked: (), rawValue: value)
         }
+    }
+}
+
+extension IETF.RFC.`791`.TypeOfService {
+
+    init(ignoringReserved octet: Byte) {
+        self.init(__unchecked: (), rawValue: octet.bitPattern & 0b1111_1100)
     }
 }
 

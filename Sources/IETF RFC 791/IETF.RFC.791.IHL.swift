@@ -19,6 +19,13 @@ extension IETF.RFC.`791` {
 
 extension IETF.RFC.`791`.IHL {
 
+    init(optionOctets count: Int) {
+        self.init(__unchecked: (), rawValue: UInt8(truncatingIfNeeded: (20 + count) / 4))
+    }
+}
+
+extension IETF.RFC.`791`.IHL {
+
     public var byteLength: Int {
         Int(rawValue) * 4
     }
