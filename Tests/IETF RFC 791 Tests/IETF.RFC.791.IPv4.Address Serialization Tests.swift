@@ -39,7 +39,7 @@
 
         @Test
         func `the text sibling parses back through ASCII.Parseable`() throws {
-            let address = try IETF.RFC.`791`.IPv4.Address(ascii: [Byte](utf8: "172.16.0.1"))
+            let address = try IETF.RFC.`791`.IPv4.Address(ascii: "172.16.0.1")
             #expect(address.serialized == [Byte](utf8: "172.16.0.1"))
         }
 

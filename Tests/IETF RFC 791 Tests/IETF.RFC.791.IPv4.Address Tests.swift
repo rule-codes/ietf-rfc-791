@@ -46,7 +46,7 @@ extension IETF.RFC.`791`.IPv4.Address.Test.Unit {
 
     @Test
     func `validates dotted-decimal ASCII bytes`() throws {
-        let address = try IETF.RFC.`791`.IPv4.Address(ascii: "172.16.0.1".utf8.map(Byte.init(bitPattern:)))
+        let address = try IETF.RFC.`791`.IPv4.Address(ascii: [Byte](utf8: "172.16.0.1"))
         #expect(address.octets == octetTuple(172, 16, 0, 1))
     }
 

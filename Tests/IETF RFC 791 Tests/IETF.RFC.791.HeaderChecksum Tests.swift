@@ -95,11 +95,11 @@ extension IETF.RFC.`791`.HeaderChecksum.Test.Unit {
 
     @Test
     func `an odd last byte is summed as if a zero followed it`() {
-        let odd = [0x12, 0x34, 0x56].map { Byte(bitPattern: $0) }
+        let odd = [Byte](bitPatterns: [0x12, 0x34, 0x56])
         let padded = odd + [Byte(bitPattern: 0)]
         #expect(IETF.RFC.`791`.HeaderChecksum.compute(over: odd).rawValue == 0x97CB)
         #expect(IETF.RFC.`791`.HeaderChecksum.compute(over: padded).rawValue == 0x97CB)
-        let valid = [0x12, 0x34, 0x97, 0xCB, 0x56].map { Byte(bitPattern: $0) }
+        let valid = [Byte](bitPatterns: [0x12, 0x34, 0x97, 0xCB, 0x56])
         #expect(IETF.RFC.`791`.HeaderChecksum.verify(header: valid))
     }
 
