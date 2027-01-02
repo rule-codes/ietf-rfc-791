@@ -8,6 +8,8 @@ Class: standard.
 
 Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence), from €2,000 a year.
 
+Only this package's own tests cover it: no public test program and no public test data does.
+
 ## Install
 
 - `.package(url: "https://github.com/rule-codes/ietf-rfc-791", branch: "main")`
@@ -114,3 +116,8 @@ Module `Tagged` here has the same name as the one of pointfreeco/swift-tagged; t
 - `IETF.RFC.791.Version.Coder.Failure` (typealias)
 - `IETF.RFC.791.Version.Coder.Output` (typealias)
 - `IETF.RFC.791.Version.Error` (enum)
+
+## Later documents
+
+- Does not follow RFC 2474: Section 3 of RFC 2474 replaces the type-of-service octet with the DS field; this package keeps the precedence and service bits of RFC 791, and the DS field belongs to its own package.
+- Follows RFC 6864: Section 4 of RFC 6864 limits the IPv4 ID field to fragmentation and changes how senders assign it; this package only holds the 16-bit value and assigns none.
